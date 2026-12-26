@@ -1,138 +1,135 @@
-<h1 align="center">Saim Shabbir Kaskar</h1>
+<h1 align="center">Hi, I'm Saim Kaskar 👋</h1>
+
+<h3 align="center">Full-Stack &amp; AI Engineer in Dublin</h3>
 
 <p align="center">
-  Full-Stack &amp; AI Engineer &nbsp;·&nbsp; Dublin, Ireland &nbsp;·&nbsp; Eligible to work in Ireland (Stamp 1G)
+  I build web apps from idea to live server: React on the front, Python or Node.js behind, LLM features where they help.
 </p>
 
 <p align="center">
-  <a href="https://saimjs.com">Portfolio</a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/saim-kaskar-34a6a4206">LinkedIn</a> &nbsp;·&nbsp;
-  <a href="mailto:saimkaskar1@gmail.com">Email</a> &nbsp;·&nbsp;
-  <a href="https://jobradar.saimjs.com">JobRadar AI</a>
+  <a href="https://saimjs.com"><img src="https://img.shields.io/badge/Portfolio-saimjs.com-2C4A5E?style=for-the-badge" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/saim-kaskar-34a6a4206"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
+  <a href="mailto:saimkaskar1@gmail.com"><img src="https://img.shields.io/badge/Email-Contact%20me-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Open%20to-full--time%20roles%20in%20Ireland-2ea44f?style=flat-square" alt="Open to full-time roles in Ireland">
+  <img src="https://img.shields.io/badge/Stamp%201G-eligible%20to%20work-2ea44f?style=flat-square" alt="Stamp 1G, eligible to work">
 </p>
 
 ---
 
-```typescript
-const saim: Developer = {
-  name:       "Saim Shabbir Kaskar",
-  base:       "Dublin, Ireland",
-  education:  [
-    "MSc Computing — Griffith College Dublin (2025)",
-    "BEng Computer Engineering, Honours in AI & ML — CGPA 8.2",
-  ],
-  experience: "4 years · 15+ shipped production applications",
-  flagship:   "JobRadar AI — agentic job search platform, live in production",
-  aiStack:    ["LangChain", "LangGraph", "LangSmith", "Anthropic API", "OpenAI SDK"],
-  dailyTools: ["Claude Code", "Cursor", "React", "TypeScript", "FastAPI"],
-  contact:    "saimkaskar1@gmail.com",
-};
+## ⚡ 30 second summary
+
+| | |
+|---|---|
+| 💼 **Experience** | Freelancing since 2022, 10+ clients. Web Development Intern at JKB Education (2024) |
+| 🎓 **Education** | MSc Computing, Griffith College Dublin (2025). BEng Computer Engineering, Honours in AI & ML |
+| 🚀 **Best work** | [Candour](https://candourai.saimjs.com), a live AI job search platform |
+| 🧰 **Core stack** | React, TypeScript, Python (FastAPI), Node.js, MongoDB, LangGraph |
+| 📍 **Location** | Dublin, Ireland |
+
+---
+
+## 🌟 Featured project: Candour
+
+**An AI job search assistant.** It collects job postings, scores each one against your CV, drafts a tailored CV and cover letter, and tracks every application.
+
+[![Live](https://img.shields.io/badge/▶_Try_it_live-candourai.saimjs.com-2ea44f?style=for-the-badge)](https://candourai.saimjs.com)
+[![Code](https://img.shields.io/badge/View-source-181717?style=for-the-badge&logo=github)](https://github.com/itsmesaim/jobRadarAI)
+
+```mermaid
+flowchart LR
+    A["Job boards"] --> B["Pre-filter"]
+    B --> C["LLM rating"]
+    C --> D["Draft CV and letter"]
+    D --> E["Fact checks and ATS critique"]
+    E -->|needs work| D
+    E -->|pass| F["PDF and Kanban board"]
 ```
 
-I build full-stack products end to end — scoping, frontend, backend, deployment, and ongoing support. Four years of freelance work, 15+ production applications shipped for paying clients. Current focus: LLM/agentic systems and real-time web. New technology to production in 4–5 weeks.
+**What it shows about how I work**
 
----
+- 🧠 **AI that is checked:** code checks catch invented numbers and facts in generated CVs
+- 💸 **Cost aware:** a similarity pre-filter skips the model for clear mismatches
+- 🔒 **Security:** two-factor login, SSRF protection and sandboxed LaTeX compilation
+- ✅ **Tested:** 1,400+ pytest tests plus Vitest, run by GitHub Actions
+- 🖥️ **Run by me:** my own VPS with Nginx, pm2 and SSL
 
-## Flagship Projects
-
-### JobRadar AI — Agentic Job Search Platform
-**Live:** [jobradar.saimjs.com](https://jobradar.saimjs.com) · [Source](https://github.com/itsmesaim/jobRadarAI)
-
-> Crawls live job postings, rates each one against your CV using an LLM, and tracks applications through a Kanban pipeline — all running on a VPS I manage myself.
+<details>
+<summary><b>Full technical detail</b></summary>
+<br>
 
 | Layer | Detail |
 |---|---|
-| Backend | FastAPI + Python, async throughout |
-| Frontend | React + TypeScript |
-| AI | LangChain structured outputs (Pydantic), LangSmith tracing on every call |
-| LLM Routing | Provider-agnostic: swap Ollama / OpenAI / xAI via a single env var |
-| Performance | Embedding pre-filter (cosine similarity) eliminates LLM calls for irrelevant jobs; `asyncio.Semaphore` + `asyncio.gather` parallelises remaining ratings — 500+ jobs rated in seconds |
-| Rating Logic | Two-stage disqualifier: structural mismatches (IC vs management, domain-as-core) separated from gradable skill gaps |
-| Access | Freemium with daily quota reset, admin overrides, APScheduler automated crawl cycles |
-| Infrastructure | VPS · Nginx · pm2 · SSL · GitHub webhook CI/CD |
+| Backend | FastAPI, Pydantic v2, MongoDB (Motor), APScheduler |
+| Frontend | React 18, TypeScript, Vite, TanStack Query, Zustand |
+| Job sources | Jooble, Indeed, Greenhouse, Lever and Ashby boards |
+| AI | LangChain, LangGraph, FAISS retrieval |
+| LLM routing | Mistral, OpenAI, DeepSeek, Anthropic, xAI and Ollama, with per-user credit limits |
+
+</details>
 
 ---
 
-### MeetX — Real-Time Video Platform
-**Live:** [meetx.saimjs.com](https://meetx.saimjs.com) · [Source](https://github.com/itsmesaim/meetX)
+## 🛠️ More work
 
-> Full-stack video calling and screen-sharing platform, built solo end to end.
-
-| Layer | Stack |
-|---|---|
-| Video | WebRTC peer connections + LiveKit SFU (bandwidth stays flat as rooms scale) |
-| Signalling | Custom WebSocket layer for peer connection setup |
-| Backend | Spring Boot (Java) — auth, sessions, REST |
-| Frontend | React + TypeScript SPA, Jest unit tests |
-| In Progress | LangChain/LangSmith: automatic transcription, AI session summaries, in-session Q&A chatbot with streaming responses |
-
----
-
-### Automated Threat Detection for 6G Networks — MSc Dissertation
-[Source](https://github.com/itsmesaim/AI-firewall)
-
-Dual-layer ML classification backend with a human-in-the-loop retraining pipeline. Operator review decisions feed back as labelled training data so the model improves continuously post-deployment. React dashboard streams live threat events via WebSockets. Network simulation built in NS-3 (C++), modelled on published academic papers.
+| Project | What it does | Built with |
+|---|---|---|
+| [**South Asia Collective**](https://southasiacollective.ie) | Multilingual volunteer website, built solo | Payload CMS |
+| [**PONG-MERN**](https://pong.saimjs.com) | Real-time multiplayer game with a 60Hz server-run physics loop | React, Node.js, Socket.IO |
+| **PDF Chatbot** | Streams answers and cites the PDF name and page | RAG, Pinecone |
+| [**6G Threat Detection**](https://github.com/itsmesaim/AI-firewall) | MSc dissertation: ML detection with human review and live dashboard | Python, React, WebSockets, NS-3 |
+| [**AeroFlow**](https://github.com/itsmesaim/AeroFlow) | Airport management with four user roles and QR boarding passes | Node.js, MongoDB, Socket.IO |
+| [**MeetX**](https://github.com/itsmesaim/meetX) | Video calling and screen sharing | React, Spring Boot, WebRTC, LiveKit |
+| [**LearnOS**](https://github.com/itsmesaim/learning-dd) | Learning dashboard with Row Level Security | Next.js 16, Supabase |
+| [**Retrieval System**](https://github.com/itsmesaim/RetrievalSystem) | Search engine using TF-IDF and cosine ranking | Python, NLTK, spaCy |
+| **B2B Industrial Platform** | Freelance admin platform with MFA and role-based access | GraphQL, Express, React, MUI |
 
 ---
 
-### Information Retrieval System
-[Source](https://github.com/itsmesaim/RetrievalSystem)
+## 🧩 Tech stack
 
-Document retrieval engine built from scratch: TF-IDF matrix construction, inverted index, cosine similarity ranking. NLP preprocessing pipeline with NLTK and spaCy. No retrieval-library shortcuts — the same vector foundations underpinning modern RAG pipelines. Built as the capstone of a dedicated BEng Information Retrieval subject.
+**Frontend**<br>
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
 
----
+**Backend**<br>
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
+![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=flat-square&logo=graphql)
 
-### More Projects
+**AI and ML**<br>
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square)
+![FAISS](https://img.shields.io/badge/FAISS-0467DF?style=flat-square)
+![Pinecone](https://img.shields.io/badge/Pinecone-000000?style=flat-square)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![spaCy](https://img.shields.io/badge/spaCy-09A3D5?style=flat-square&logo=spacy&logoColor=white)
 
-| Project | What it is |
-|---|---|
-| [LearnOS](https://github.com/itsmesaim/learning-dd) | Next.js 16 App Router + React 19 + Supabase + Framer Motion learning dashboard. Server Components fetch data (credentials never leave the server); Client Components handle animations. Parallel `Promise.all()` queries with Row Level Security. |
-| [CipherHealth](https://github.com/itsmesaim) | Angular + Ethereum/Ganache/Web3.js blockchain hospital management system. Every record change is an immutable on-chain transaction. |
-| [FastAPI Backend Suite](https://github.com/itsmesaim) | Three production REST APIs (F1 platform, financial management, task management). JWT auth, OpenAPI/Swagger, full CRUD. |
-| [PONG-MERN](https://pong.saimjs.com) | Real-time multiplayer game. React + Node.js + Socket.IO. 60Hz server-authoritative physics loop, room-based matchmaking, reconnect handling, global leaderboard. |
-| [AeroFlow](https://github.com/itsmesaim/AeroFlow) | Airport management system. Node.js + MongoDB + Socket.IO. Four-role JWT auth, QR boarding passes, MongoDB aggregation analytics. |
-| B2B Industrial Platform | GraphQL + Express + MongoDB + Cloudinary backend, React + MUI admin panel, JWT + MFA (Google Authenticator) + RBAC three-layer security. Freelance, Middle East client. |
-
----
-
-## Tech Stack
-
-**Frontend**
-React · Next.js · TypeScript · JavaScript (ES6+) · Tailwind CSS · shadcn/ui · React Query · Zustand · Angular · Framer Motion · Vite · Webpack
-
-**Backend**
-Node.js · Express · FastAPI · Spring Boot · Python · Java · Go
-
-**AI & LLM**
-LangChain · LangGraph · LangSmith · Anthropic API · OpenAI SDK · Pydantic structured outputs · provider-agnostic LLM routing · prompt engineering · LLM observability · async Python (asyncio)
-
-**ML & NLP**
-scikit-learn · NLTK · spaCy · TF-IDF · Vector Space Models · cosine similarity · ML model training & evaluation · pandas · numpy
-
-**Databases**
-MongoDB · MySQL · PostgreSQL · SQLite · Supabase (Postgres + RLS) · Firestore · Pinecone (vector DB)
-
-**Real-Time**
-WebRTC · LiveKit SFU · WebSockets · Socket.IO
-
-**Cloud & DevOps**
-AWS (EC2, S3) · Azure (ML pipeline deployment) · Docker · Docker Compose · GitHub Actions · webhook-based CI/CD · Nginx · VPS · pm2 · SSL · Vercel
-
-**Security**
-JWT · RBAC · MFA (Google Authenticator) · Row Level Security · GDPR awareness
-
-**Other**
-Figma · Jest · React Testing Library · GraphQL · Blockchain (Ethereum · Ganache · Web3.js) · WordPress · Shopify · Claude Code · Cursor
+**Data and DevOps**<br>
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
 
 ---
 
-## Stats
+<h3 align="center">Hiring in Ireland? Let's talk.</h3>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=itsmesaim&show_icons=true&hide_border=true&count_private=true&theme=dark" height="165" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=itsmesaim&layout=compact&hide_border=true&langs_count=8&theme=dark" height="165" />
+  <a href="mailto:saimkaskar1@gmail.com">saimkaskar1@gmail.com</a>
 </p>
-
----
-
-<p align="center">4 years · 15+ shipped products · building things that work</p>

@@ -23,7 +23,7 @@
 
 | | |
 |---|---|
-| 💼 **Experience** | Freelancing since 2022, 10+ clients. Web Development Intern at JKB Education (2024) |
+| 💼 **Experience** | Freelancing since 2022, 10+ clients |
 | 🎓 **Education** | MSc Computing, Griffith College Dublin (2025). BEng Computer Engineering, Honours in AI & ML |
 | 🚀 **Best work** | [Candour](https://candourai.saimjs.com), a live AI job search platform |
 | 🧰 **Core stack** | React, TypeScript, Python (FastAPI), Node.js, MongoDB, LangGraph |
